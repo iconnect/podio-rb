@@ -53,7 +53,7 @@ class Podio::FileAttachment < ActivePodio::Base
         req.options[:timeout] = 1200
         req.url "/file/v2/"
         req.headers['Content-Type'] = 'multipart/form-data'
-        req.body = {:source => Faraday::UploadIO.new(file_stream, nil, nil), :filename => file_name}
+        req.body = {:source => Faraday::Multipart::FilePart.new(file_stream, nil, nil), :filename => file_name}
       end
 
       member response.body

@@ -187,13 +187,17 @@ module Podio
         headers['authorization'] = "OAuth2 #{oauth_token.access_token}"
       elsif api_key && api_secret
         # if we have an auth_client, set up public authentication (only works with trusted auth clients)
-        headers['authorization'] = Faraday::Request::BasicAuthentication.header(api_key, api_secret)
+        headers['authorization'] = basic_auth_header
       end
 
       headers
     end
 
   private
+
+    def basic_auth_header
+      "Basic #{["#{api_key}:#{api_secret}"].pack('m0')}"
+    end
 
     def setup_connections
       @connection = configure_connection
@@ -204,7 +208,7 @@ module Podio
     def configure_connection
       Faraday::Connection.new(:url => api_url, :headers => configured_headers, :request => @request_options) do |builder|
         builder.use Middleware::JsonRequest
-        builder.use Faraday::Request::Multipart
+        builder.use Faraday::Multipart::Middleware
         builder.use Faraday::Request::UrlEncoded
         builder.use Middleware::OAuth2, :podio_client => self
         builder.use Middleware::Logger, :podio_client => self
@@ -233,7 +237,7 @@ module Podio
       conn = @connection.dup
       conn.options.update(@request_options)
       conn.headers.delete('authorization')
-      conn.basic_auth(api_key, api_secret)
+      conn.headers['authorization'] = basic_auth_header
       conn
     end
 

@@ -3,7 +3,7 @@
 #
 module Podio
   module Middleware
-    class JsonResponse < Faraday::Response::Middleware
+    class JsonResponse < Faraday::Middleware
       require 'multi_json'
 
       def on_complete(env)
@@ -25,7 +25,7 @@ module Podio
         return nil if body !~ /\S/ # json gem doesn't like decoding blank strings
         MultiJson.decode(body)
       rescue Object => err
-        raise Faraday::Error::ParsingError.new(err)
+        raise Faraday::ParsingError.new(err)
       end
     end
   end

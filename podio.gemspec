@@ -19,7 +19,8 @@ Gem::Specification.new do |s|
 
   s.has_rdoc          = false
 
-  s.add_dependency('faraday', ['>= 0.8.0', '<= 1.3.0'])
+  s.add_dependency('faraday', ['>= 1.10', '< 3.0'])
+  s.add_dependency('faraday-multipart')
   s.add_dependency('multi_json')
 
   if RUBY_VERSION < '1.9.3'
