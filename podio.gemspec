@@ -14,10 +14,7 @@ Gem::Specification.new do |s|
   s.homepage          = 'https://github.com/podio/podio-rb'
 
   s.files             = `git ls-files`.split("\n")
-  s.test_files        = `git ls-files -- {test,spec,features}/*`.split("\n")
   s.require_paths     = ['lib']
-
-  s.has_rdoc          = false
 
   s.add_dependency('faraday', ['>= 1.10', '< 3.0'])
   s.add_dependency('faraday-multipart')
